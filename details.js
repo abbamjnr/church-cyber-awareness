@@ -21,7 +21,7 @@ const DETAILS = {
 
   // About the organiser
   bio: "Abbam Jnr studies cybersecurity and organised this talk as a university course project, to bring simple online safety advice to the church.",
-  linkedin: "",          // full link, for example "https://www.linkedin.com/in/..."
+  linkedin: "https://www.linkedin.com/in/oheneba-abbam-jnr-2970103a4/",          // full link, for example "https://www.linkedin.com/in/..."
   organiserPhoto: "",    // for example "photos/abbam.jpg"
 
   // AFTER THE EVENT. Fill these with real photos, numbers and words only.
