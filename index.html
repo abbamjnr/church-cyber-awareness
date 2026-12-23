@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch and Pray</title>
+<meta name="claude:search" content="A one-page website for a church cybersecurity awareness talk in Takoradi. Visitors read the event details, learn to spot mobile money, fake church leader and WhatsApp scams, take a scored quiz and find numbers to report fraud. Deep blue, white and gold, with a night scene of a church and a glowing phone. Also: event website, campaign page.">
+<meta name="description" content="A cybersecurity awareness talk at Effiakuma Church of Christ, Takoradi. Learn to spot scams, test yourself and know who to call.">
+<meta property="og:title" content="Watch and Pray: Staying Safe Online">
+<meta property="og:description" content="A free cybersecurity awareness talk at Effiakuma Church of Christ, Takoradi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310244A'/%3E%3Cpath d='M16 5c4 6 7 9 7 14a7 7 0 0 1-14 0c0-5 4-8 7-14z' fill='%23E9B949'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">Watch and Pray</a>
+  <nav aria-label="Sections">
+    <a href="#learn">Learn</a><a href="#tips">Safety tips</a><a href="#quiz">Quiz</a><a href="#gallery">Gallery</a><a href="#organiser">Organiser</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <svg class="land" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5592"/><stop offset="1" stop-color="#213F75"/></linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3A6E"/><stop offset="1" stop-color="#132A55"/></linearGradient>
+    </defs>
+    <path d="M0 210C180 120 300 150 470 190S800 90 1010 150s300 20 430-20V420H0z" fill="url(#h1)"/>
+    <path d="M0 290c200-60 360-40 560-10s420-70 880-30V420H0z" fill="url(#h2)"/>
+    <!-- meeting house -->
+    <g transform="translate(640 168)">
+      <path d="M0 78 96 14l96 64v76H0z" fill="#E8EDF7"/><path d="M96 14l96 64v76H96z" fill="#BECBE3"/>
+      <path d="M192 78h150v76H192z" fill="#9FB1D2"/><path d="M96 14h160l100 66H192z" fill="#35558F"/><path d="M-10 84 96 12l106 72-6 6L96 24-4 90z" fill="#24427A"/>
+      <path d="M78 154v-42a18 18 0 0 1 36 0v42z" fill="#FFD97A"/><path d="M96 94v60" stroke="#C48E22" stroke-width="2"/>
+      <g fill="#FFD97A"><rect x="26" y="100" width="24" height="30" rx="2"/><rect x="142" y="100" width="24" height="30" rx="2"/><rect x="214" y="98" width="24" height="32" rx="2"/><rect x="256" y="98" width="24" height="32" rx="2"/><rect x="298" y="98" width="24" height="32" rx="2"/></g>
+      <path d="M76 154h40l34 90H20z" fill="#FFD97A" opacity=".2"/>
+    </g>
+    <!-- palms -->
+    <g id="palm" transform="translate(215 80) scale(.75)" fill="none" stroke="#0B1A38" stroke-linecap="round" stroke-width="9">
+      <path d="M480 340c8-80 4-130-10-190"/>
+      <path d="M470 150c-30-28-62-24-84 4M470 150c-36-8-62 14-68 46M470 150c-6-36 14-60 48-62M470 150c30-16 62-4 76 24M470 150c22 6 40 28 40 58" stroke-width="11"/>
+    </g>
+    <use href="#palm" transform="translate(1700 30) scale(-1 1)"/>
+    <path d="M0 350c260-50 520 10 760-10s460-30 680 0v80H0z" fill="#0B1A38"/>
+  </svg>
+  <div class="wrap">
+    <div class="intro">
+      <p class="church" data-d="churchTown">Effiakuma Church of Christ, Takoradi</p>
+      <h1>Watch and Pray</h1>
+      <p class="sub">Staying safe online</p>
+      <dl>
+        <div><dt>Date</dt><dd data-d="dateText">Sunday 27 December 2026</dd></div>
+        <div><dt>Time</dt><dd data-d="timeText">10:30 am</dd></div>
+        <div><dt>Organiser</dt><dd data-d="organiser">Abbam Jnr</dd></div>
+      </dl>
+      <p class="acts"><a class="btn" id="cal" href="#top">Add to calendar</a><a class="btn line" href="#quiz">Take the quiz</a><a class="btn line" id="share" hidden href="#top">Share on WhatsApp</a></p>
+    </div>
+    <svg class="lamp" viewBox="0 0 420 560" role="img" aria-label="A phone glowing like a lamp in the night">
+      <defs>
+        <radialGradient id="g"><stop offset="0" stop-color="#FFD97A" stop-opacity=".6"/><stop offset=".5" stop-color="#E9B949" stop-opacity=".17"/><stop offset="1" stop-color="#E9B949" stop-opacity="0"/></radialGradient>
+        <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132A55"/><stop offset="1" stop-color="#3A4F7C"/></linearGradient>
+        <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6CF6B"/><stop offset="1" stop-color="#DE9F2C"/></linearGradient>
+      </defs>
+      <circle cx="210" cy="280" r="210" fill="url(#g)"/>
+      <rect x="92" y="62" width="244" height="446" rx="38" fill="#071228"/>
+      <rect x="84" y="54" width="244" height="446" rx="38" fill="#F4F7FD"/>
+      <rect x="94" y="64" width="224" height="426" rx="30" fill="url(#s)"/>
+      <rect x="172" y="76" width="68" height="16" rx="8" fill="#071228"/>
+      <path d="M206 158c36 58 62 90 62 138a62 62 0 0 1-124 0c0-48 32-75 62-138z" fill="url(#f)"/>
+      <path d="M206 158c36 58 62 90 62 138a62 62 0 0 1-62 62c30-60 30-130 0-200z" fill="#C98A1E" opacity=".45"/>
+      <path d="M206 244c19 30 30 46 30 68a30 30 0 0 1-60 0c0-22 14-38 30-68z" fill="#FFFBEF"/>
+      <path d="M130 374h152l-22 44H152z" fill="#F4F7FD"/><path d="M206 374h76l-22 44h-54z" fill="#C3CFE6"/>
+      <rect x="162" y="466" width="88" height="7" rx="3.5" fill="#F4F7FD" opacity=".7"/>
+    </svg>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap two">
+    <div>
+      <h2>Why a church needs this talk</h2>
+      <p>Church life now runs on phones. We give by mobile money, hear announcements on WhatsApp and trust messages from people we love. Scammers know this, and they borrow the names we trust.</p>
+      <p>“Watch and pray, that ye enter not into temptation.” In Matthew 26:41 Jesus was speaking about temptation. This talk borrows the word “watch”, because we also need to stay awake when we use our phones.</p>
+      <p>You do not need to know computers. If you have a phone, this is for you.</p>
+    </div>
+    <figure>
+      <figcaption>Money reported lost to cybercrime in Ghana</figcaption>
+      <div class="bar"><b>GH¢209.7 million</b><i style="width:100%"></i><span>January to September 2026</span></div>
+      <div class="bar low"><b>GH¢22.5 million</b><i style="width:10.7%"></i><span>The whole of 2025</span></div>
+      <p>Online fraud made up 48% of the incidents reported in 2026.</p>
+      <small>Cyber Security Authority figures, reported by <a href="https://www.graphic.com.gh/news/general-news/ghana-news-ghana-records-ghc209m-in-cybercrime-losses-in-nine-months.html">Graphic Online, 15 October 2026</a></small>
+    </figure>
+  </div>
+</section>
+
+<section class="learn" id="learn">
+  <div class="wrap">
+    <h2>What you will learn</h2>
+    <p class="lead">Most scams make the same three moves: they win your trust, they hurry you, then they ask for a PIN, a code or money. The messages below are examples made up for this talk.</p>
+    <div id="topics"></div>
+  </div>
+</section>
+
+<section class="rule" id="tips">
+  <div class="wrap">
+    <h2>Three words to remember</h2>
+    <div class="three">
+      <div><b>Stop.</b><p>End the call. Put the phone down. Breathe.</p></div>
+      <div><b>Check.</b><p>Call the person or company on a number you already have.</p></div>
+      <div><b>Tell.</b><p>Tell your family or a church leader, and report it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tips">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Do these today</h2>
+        <ul class="ticks">
+          <li>Turn on WhatsApp two-step verification: Settings, Account, Two-step verification.</li>
+          <li>Open Linked devices in WhatsApp and log out any device you do not know.</li>
+          <li>Change your MoMo PIN if anybody else knows it.</li>
+          <li>Give your email its own password. It can open all your other accounts.</li>
+          <li>Save 292 in your phone as “Cyber Security”.</li>
+        </ul>
+        <div class="hand"><div><h3>Safety handout</h3><p id="handText">The one-page handout will be here to download soon.</p></div><a class="btn" id="hand" hidden href="#tips">Download the handout</a></div>
+      </div>
+      <div>
+        <h2>If it has already happened</h2>
+        <h3>You sent money or shared your PIN</h3>
+        <ol><li>Call your network now and report the fraud.</li><li>Change your PIN.</li><li>Keep the messages, numbers and transaction ID.</li><li>Report to 292 and the police.</li></ol>
+        <h3>Your WhatsApp was taken</h3>
+        <ol><li>Open WhatsApp and register your number again with the new code sent to you.</li><li>Log out any linked device you do not know.</li><li>Call your family and friends so nobody sends money.</li></ol>
+        <p><strong>Being tricked is not a sin. Tell somebody quickly.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="call">
+  <div class="wrap two">
+    <div><p class="big"><a href="tel:292">292</a></p><h2>Cyber Security Authority, 24 hours</h2><p>Call or text to report a scam, or to ask whether something is one.</p></div>
+    <dl>
+      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/233501603111">050 160 3111</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:report@csa.gov.gh">report@csa.gov.gh</a></dd></div>
+      <div><dt>MTN MoMo</dt><dd>Dial 419 from your MTN line</dd></div>
+      <div><dt>Telecel and AT</dt><dd>Call your network’s customer care</dd></div>
+      <div><dt>Your bank</dt><dd>Use the number on the back of your card</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="quiz" id="quiz">
+  <div class="wrap">
+    <h2>Test yourself</h2>
+    <div id="card" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <h2>Gallery and results</h2>
+    <p class="lead" id="gLead"></p>
+    <div id="results"></div>
+    <div id="photos"></div>
+    <div id="videos"></div>
+    <div id="feedback"></div>
+  </div>
+</section>
+
+<section class="who" id="organiser">
+  <div class="wrap">
+    <div id="face"></div>
+    <div><h2>About the organiser</h2><p id="bio"></p><p id="li"></p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p><b>Stop. Check. Tell.</b></p><p><span data-d="title"></span><br><span data-d="churchTown"></span></p><p><a href="#top">Back to top</a></p></div></footer>
+
+<script src="details.js"></script>
+<script src="quiz.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
