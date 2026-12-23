@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watch and Pray</title>
-<meta name="claude:search" content="A one-page website for a church cybersecurity awareness talk in Takoradi. Visitors read the event details, learn to spot mobile money, fake church leader and WhatsApp scams, take a scored quiz and find numbers to report fraud. Deep blue, white and gold, with a night scene of a church and a glowing phone. Also: event website, campaign page.">
+<meta name="claude:search" content="A one-page website for a church cybersecurity awareness talk in Takoradi. Visitors read the event details, learn to spot mobile money, fake church leader and WhatsApp scams, take a scored quiz and find numbers to report fraud. Deep blue, white and gold, with drawings of ten church members and of a hooded scammer calling people on their phones. Also: event website, campaign page.">
 <meta name="description" content="A cybersecurity awareness talk at Effiakuma Church of Christ, Takoradi. Learn to spot scams, test yourself and know who to call.">
 <meta property="og:title" content="Watch and Pray: Staying Safe Online">
 <meta property="og:description" content="A free cybersecurity awareness talk at Effiakuma Church of Christ, Takoradi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abbamjnr.github.io/church-cyber-awareness/">
+<meta property="og:image" content="https://abbamjnr.github.io/church-cyber-awareness/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310244A'/%3E%3Cpath d='M16 5c4 6 7 9 7 14a7 7 0 0 1-14 0c0-5 4-8 7-14z' fill='%23E9B949'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:wght@400..800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -31,20 +35,6 @@
     </defs>
     <path d="M0 210C180 120 300 150 470 190S800 90 1010 150s300 20 430-20V420H0z" fill="url(#h1)"/>
     <path d="M0 290c200-60 360-40 560-10s420-70 880-30V420H0z" fill="url(#h2)"/>
-    <!-- meeting house -->
-    <g transform="translate(640 168)">
-      <path d="M0 78 96 14l96 64v76H0z" fill="#E8EDF7"/><path d="M96 14l96 64v76H96z" fill="#BECBE3"/>
-      <path d="M192 78h150v76H192z" fill="#9FB1D2"/><path d="M96 14h160l100 66H192z" fill="#35558F"/><path d="M-10 84 96 12l106 72-6 6L96 24-4 90z" fill="#24427A"/>
-      <path d="M78 154v-42a18 18 0 0 1 36 0v42z" fill="#FFD97A"/><path d="M96 94v60" stroke="#C48E22" stroke-width="2"/>
-      <g fill="#FFD97A"><rect x="26" y="100" width="24" height="30" rx="2"/><rect x="142" y="100" width="24" height="30" rx="2"/><rect x="214" y="98" width="24" height="32" rx="2"/><rect x="256" y="98" width="24" height="32" rx="2"/><rect x="298" y="98" width="24" height="32" rx="2"/></g>
-      <path d="M76 154h40l34 90H20z" fill="#FFD97A" opacity=".2"/>
-    </g>
-    <!-- palms -->
-    <g id="palm" transform="translate(215 80) scale(.75)" fill="none" stroke="#0B1A38" stroke-linecap="round" stroke-width="9">
-      <path d="M480 340c8-80 4-130-10-190"/>
-      <path d="M470 150c-30-28-62-24-84 4M470 150c-36-8-62 14-68 46M470 150c-6-36 14-60 48-62M470 150c30-16 62-4 76 24M470 150c22 6 40 28 40 58" stroke-width="11"/>
-    </g>
-    <use href="#palm" transform="translate(1700 30) scale(-1 1)"/>
     <path d="M0 350c260-50 520 10 760-10s460-30 680 0v80H0z" fill="#0B1A38"/>
   </svg>
   <div class="wrap">
@@ -59,23 +49,7 @@
       </dl>
       <p class="acts"><a class="btn" id="cal" href="#top">Add to calendar</a><a class="btn line" href="#quiz">Take the quiz</a><a class="btn line" id="share" hidden href="#top">Share on WhatsApp</a></p>
     </div>
-    <svg class="lamp" viewBox="0 0 420 560" role="img" aria-label="A phone glowing like a lamp in the night">
-      <defs>
-        <radialGradient id="g"><stop offset="0" stop-color="#FFD97A" stop-opacity=".6"/><stop offset=".5" stop-color="#E9B949" stop-opacity=".17"/><stop offset="1" stop-color="#E9B949" stop-opacity="0"/></radialGradient>
-        <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132A55"/><stop offset="1" stop-color="#3A4F7C"/></linearGradient>
-        <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6CF6B"/><stop offset="1" stop-color="#DE9F2C"/></linearGradient>
-      </defs>
-      <circle cx="210" cy="280" r="210" fill="url(#g)"/>
-      <rect x="92" y="62" width="244" height="446" rx="38" fill="#071228"/>
-      <rect x="84" y="54" width="244" height="446" rx="38" fill="#F4F7FD"/>
-      <rect x="94" y="64" width="224" height="426" rx="30" fill="url(#s)"/>
-      <rect x="172" y="76" width="68" height="16" rx="8" fill="#071228"/>
-      <path d="M206 158c36 58 62 90 62 138a62 62 0 0 1-124 0c0-48 32-75 62-138z" fill="url(#f)"/>
-      <path d="M206 158c36 58 62 90 62 138a62 62 0 0 1-62 62c30-60 30-130 0-200z" fill="#C98A1E" opacity=".45"/>
-      <path d="M206 244c19 30 30 46 30 68a30 30 0 0 1-60 0c0-22 14-38 30-68z" fill="#FFFBEF"/>
-      <path d="M130 374h152l-22 44H152z" fill="#F4F7FD"/><path d="M206 374h76l-22 44h-54z" fill="#C3CFE6"/>
-      <rect x="162" y="466" width="88" height="7" rx="3.5" fill="#F4F7FD" opacity=".7"/>
-    </svg>
+    <img class="call-art" src="img/call.svg" width="760" height="640" alt="A scammer in a hood calls a worried woman and begs her to send back money that never arrived">
   </div>
 </section>
 
@@ -95,6 +69,7 @@
       <small>Cyber Security Authority figures, reported by <a href="https://www.graphic.com.gh/news/general-news/ghana-news-ghana-records-ghc209m-in-cybercrime-losses-in-nine-months.html">Graphic Online, 15 October 2026</a></small>
     </figure>
   </div>
+  <div class="wrap crowd"><img src="img/people.svg" width="1240" height="430" alt="Ten church members of different ages, two of them using their phones"></div>
 </section>
 
 <section class="learn" id="learn">
@@ -185,6 +160,6 @@
 
 <script src="details.js"></script>
 <script src="quiz.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

@@ -27,16 +27,16 @@ if (D.handout) { $("hand").hidden = false; $("hand").href = D.handout; $("handTe
 
 // What you will learn
 const TOPICS = [
-  { h: "Mobile money scams", who: "SMS, then a phone call", msgs: ["You have received GH¢400.00 from KOFI MENSAH. Your new balance is GH¢412.50.", "“Please, it was for my mother’s hospital bill. Send it back now, I beg you.”"],
+  { h: "Mobile money scams", img: "momo", alt: "A scammer calls while a worried man checks his mobile money", who: "SMS, then a phone call", msgs: ["You have received GH¢400.00 from KOFI MENSAH. Your new balance is GH¢412.50.", "“Please, it was for my mother’s hospital bill. Send it back now, I beg you.”"],
     pts: [["The SMS can be fake", "Check your own balance from your MoMo menu."], ["Do not send it back yourself", "If the money is real, the sender can ask the network to reverse it."], ["You never need your PIN to receive money", "Tell nobody your PIN, not even somebody from the network."]] },
-  { h: "Fake church leader accounts", who: "WhatsApp, new number, leader’s photo", msgs: ["God bless you, my sister. This is my new number. Please send GH¢300 to this MoMo number for a sick member.", "I am in a meeting, so don’t call. Let us keep it between us for now."],
+  { h: "Fake church leader accounts", img: "leader", alt: "A scammer hides behind a church leader’s photo", who: "WhatsApp, new number, leader’s photo", msgs: ["God bless you, my sister. This is my new number. Please send GH¢300 to this MoMo number for a sick member.", "I am in a meeting, so don’t call. Let us keep it between us for now."],
     pts: [["Anybody can copy a photo", "A name and a picture do not prove who is writing."], ["Call the old number", "Use the number you already have, or ask another leader."], ["Voice notes can be copied too", "Computers can now imitate a voice or a face, so still call."]] },
-  { h: "WhatsApp takeover", who: "WhatsApp, a friend’s account", msgs: ["Please, I sent a 6-digit code to your phone by mistake. Send it to me so I can add you to the group."],
+  { h: "WhatsApp takeover", img: "code", alt: "A scammer asks a young woman for the code on her phone", who: "WhatsApp, a friend’s account", msgs: ["Please, I sent a 6-digit code to your phone by mistake. Send it to me so I can add you to the group."],
     pts: [["The code is the key to your account", "Never send it to anyone, for any reason."], ["What happens next", "They become you, and ask your family and friends for money."], ["Put on a second lock", "Two-step verification adds a PIN that only you know."]] },
-  { h: "Strong passwords", who: "Hard to guess, easy to remember", good: 1, msgs: ["LadderKenkeyRainbow47"],
+  { h: "Strong passwords", img: "lock", alt: "A man smiles behind a big padlock while a scammer is kept out", who: "Hard to guess, easy to remember", good: 1, msgs: ["LadderKenkeyRainbow47"],
     pts: [["Join three words that do not belong together", "Make up your own, and do not use this one."], ["Leave out what people know", "Names, birthdays and phone numbers are tried first."], ["Do not reuse your email password", "Your email can open all your other accounts."]] },
 ];
-$("topics").innerHTML = TOPICS.map(t => `<article class="topic"><div class="chat"><div><span>${t.who}</span>${t.msgs.map(x => `<p${t.good ? ' class="good"' : ""}>${x}</p>`).join("")}</div></div><div><h3>${t.h}</h3><ul>${t.pts.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ul></div></article>`).join("");
+$("topics").innerHTML = TOPICS.map(t => `<article class="topic"><img src="img/${t.img}.svg" width="640" height="400" alt="${t.alt}"><div><h3>${t.h}</h3><div class="chat"><span>${t.who}</span>${t.msgs.map(x => `<p${t.good ? ' class="good"' : ""}>${x}</p>`).join("")}</div><ul>${t.pts.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ul></div></article>`).join("");
 
 // Quiz
 let at = 0, marks = [];
