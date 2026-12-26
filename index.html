@@ -4,160 +4,213 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watch and Pray</title>
-<meta name="claude:search" content="A one-page website for a church cybersecurity awareness talk in Takoradi. Visitors read the event details, learn to spot mobile money, fake church leader and WhatsApp scams, take a scored quiz and find numbers to report fraud. Deep blue, white and gold, with photos of real people worshipping and using phones, drawings of ten church members and of a hooded scammer calling people on their phones. Also: event website, campaign page.">
+<meta name="claude:search" content="Event website for a church cybersecurity awareness talk in Takoradi. Visitors see the date and place, learn how mobile money, fake church leader, WhatsApp and password scams work, take a scored quiz and find numbers to report fraud. Full-width photographs of real people, deep navy, white and gold, large serif headlines. Also: campaign site, landing page.">
 <meta name="description" content="A cybersecurity awareness talk at Effiakuma Church of Christ, Takoradi. Learn to spot scams, test yourself and know who to call.">
 <meta property="og:title" content="Watch and Pray: Staying Safe Online">
 <meta property="og:description" content="A free cybersecurity awareness talk at Effiakuma Church of Christ, Takoradi.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abbamjnr.github.io/church-cyber-awareness/">
-<meta property="og:image" content="https://abbamjnr.github.io/church-cyber-awareness/img/share.png">
+<meta property="og:image" content="https://abbamjnr.github.io/church-cyber-awareness/pic/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1a38">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310244A'/%3E%3Cpath d='M16 5c4 6 7 9 7 14a7 7 0 0 1-14 0c0-5 4-8 7-14z' fill='%23E9B949'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:wght@400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Figtree:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
+<a class="skip" href="#why">Skip to the content</a>
 
-<header>
-  <a class="brand" href="#top">Watch and Pray</a>
-  <nav aria-label="Sections">
-    <a href="#learn">Learn</a><a href="#tips">Safety tips</a><a href="#quiz">Quiz</a><a href="#gallery">Gallery</a><a href="#organiser">Organiser</a>
-  </nav>
+<header id="header">
+  <a class="brand" href="#hero">Watch and Pray</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Sections"><a href="#scams">Four scams</a><a href="#rule">The rule</a><a href="#help">Get help</a><a href="#quiz">Quiz</a><a href="#gallery">Gallery</a><a href="#organiser">Organiser</a></nav>
 </header>
 
-<main id="top">
+<main>
+<section class="hero" id="hero">
+  <div class="scene on"><picture><source media="(max-width:640px)" srcset="pic/worry-s.webp"><img src="pic/worry.webp" width="1920" height="1200" alt="A worried woman looking at a message on her phone"></picture></div>
+  <div class="scene"><picture><source media="(max-width:640px)" srcset="pic/trick-s.webp"><img src="pic/trick.webp" width="1920" height="1200" alt="A person in a dark hood holding a phone beside a laptop"></picture></div>
+  <div class="scene"><picture><source media="(max-width:640px)" srcset="pic/check-s.webp"><img src="pic/check.webp" width="1920" height="1200" alt="An older man smiling while he talks on the phone"></picture></div>
+  <div class="words">
+    <h1>Watch and Pray</h1>
+    <p class="sub">Someone may be trying to steal from you through your phone. Learn to see it coming.</p>
+    <p class="acts"><a class="btn" href="#scams">See the four scams</a><a class="btn line" href="#quiz">Take the quiz</a></p>
+  </div>
+  <div class="tabs"><button type="button">A message comes</button><button type="button">Someone is lying</button><button type="button">You check first</button><button type="button" id="pause">Pause</button></div>
+</section>
 
-<section class="hero">
-  <div class="main-photo"><img id="mainPhoto" src="img/top/main.webp" width="1500" height="1000" alt="" fetchpriority="high"></div>
-  <div class="wrap">
-    <div class="intro">
-      <p class="church" data-d="churchTown">Effiakuma Church of Christ, Takoradi</p>
-      <h1>Watch and Pray</h1>
-      <p class="sub">Staying safe online</p>
-      <dl>
-        <div><dt>Date</dt><dd data-d="dateText">Sunday 27 December 2026</dd></div>
-        <div><dt>Time</dt><dd data-d="timeText">10:30 am</dd></div>
-        <div><dt>Organiser</dt><dd data-d="organiser">Abbam Jnr</dd></div>
-      </dl>
-      <p class="acts"><a class="btn" id="cal" href="#top">Add to calendar</a><a class="btn line" href="#quiz">Take the quiz</a><a class="btn line" id="share" hidden href="#top">Share on WhatsApp</a></p>
-    </div>
-    <ul class="snips" id="snips"></ul>
-    <p class="snip-note"><button id="pause" type="button">Pause the pictures</button><a href="#credits">Stock photos, not church members</a></p>
+<section class="event" aria-label="Event details">
+  <div><b data-d="date">Sunday 27 December 2026</b><span id="status"></span></div>
+  <div><b data-d="time">10:30 am</b><span data-d="when">Right after the morning service</span></div>
+  <div><b data-d="church">Effiakuma Church of Christ</b><span data-d="town">Takoradi</span></div>
+  <div class="go"><a class="btn" id="cal" href="#hero">Add to calendar</a><a class="btn dark share" hidden href="#hero">Share on WhatsApp</a></div>
+</section>
+
+<section class="why" id="why">
+  <img src="pic/bible.webp" width="1000" height="1100" loading="lazy" alt="A person reading a Bible beside a window">
+  <div>
+    <h2>Why a church needs this talk</h2>
+    <p class="big">Church life now runs on phones. We give by mobile money, hear announcements on WhatsApp and trust messages from people we love.</p>
+    <p>Scammers know this, and they borrow the names we trust.</p>
+    <blockquote>“Watch and pray, that ye enter not into temptation.”<cite>Matthew 26:41, King James Version</cite></blockquote>
+    <p>Jesus was speaking about temptation. This talk borrows the word “watch”, because we also need to stay awake when we use our phones. You do not need to know computers. If you have a phone, this is for you.</p>
   </div>
 </section>
 
-<section class="about">
-  <div class="wrap two">
-    <div>
-      <h2>Why a church needs this talk</h2>
-      <p>Church life now runs on phones. We give by mobile money, hear announcements on WhatsApp and trust messages from people we love. Scammers know this, and they borrow the names we trust.</p>
-      <p>“Watch and pray, that ye enter not into temptation.” In Matthew 26:41 Jesus was speaking about temptation. This talk borrows the word “watch”, because we also need to stay awake when we use our phones.</p>
-      <p>You do not need to know computers. If you have a phone, this is for you.</p>
-    </div>
-    <figure>
-      <figcaption>Money reported lost to cybercrime in Ghana</figcaption>
-      <div class="bar"><b>GH¢209.7 million</b><i style="width:100%"></i><span>January to September 2026</span></div>
-      <div class="bar low"><b>GH¢22.5 million</b><i style="width:10.7%"></i><span>The whole of 2025</span></div>
-      <p>Online fraud made up 48% of the incidents reported in 2026.</p>
-      <small>Cyber Security Authority figures, reported by <a href="https://www.graphic.com.gh/news/general-news/ghana-news-ghana-records-ghc209m-in-cybercrime-losses-in-nine-months.html">Graphic Online, 15 October 2026</a></small>
-    </figure>
-  </div>
-  <div class="wrap crowd"><img src="img/people.svg" width="1240" height="430" alt="Ten church members of different ages, two of them using their phones"></div>
-</section>
-
-<section class="learn" id="learn">
+<section class="loss">
+  <img src="pic/market.webp" width="1800" height="1000" loading="lazy" alt="Market women sitting beside their goods">
   <div class="wrap">
-    <div class="learn-top"><div>
-    <h2>What you will learn</h2>
-    <p class="lead">Most scams make the same three moves: they win your trust, they hurry you, then they ask for a PIN, a code or money. The messages below are examples made up for this talk.</p>
+    <h2>Reported lost to cybercrime in Ghana</h2>
+    <p class="sum">GH¢209.7 <span>million</span></p>
+    <div class="bars">
+      <div><i style="width:100%"></i><p><b>January to September 2026</b> GH¢209.7 million</p></div>
+      <div><i style="width:10.7%"></i><p><b>The whole of 2025</b> GH¢22.5 million</p></div>
     </div>
-    <img class="call-art" src="img/call.svg" width="760" height="640" loading="lazy" alt="A scammer in a hood calls a worried woman and begs her to send back money that never arrived">
-    </div>
-    <div id="topics"></div>
+    <p>Online fraud made up 48% of the incidents reported in 2026.</p>
+    <p class="source">Cyber Security Authority figures, reported by <a href="https://www.graphic.com.gh/news/general-news/ghana-news-ghana-records-ghc209m-in-cybercrime-losses-in-nine-months.html">Graphic Online, 15 October 2026</a></p>
   </div>
 </section>
 
-<section class="rule" id="tips">
+<section class="moves">
   <div class="wrap">
-    <h2>Three words to remember</h2>
-    <div class="three">
-      <div><b>Stop.</b><p>End the call. Put the phone down. Breathe.</p></div>
-      <div><b>Check.</b><p>Call the person or company on a number you already have.</p></div>
-      <div><b>Tell.</b><p>Tell your family or a church leader, and report it.</p></div>
-    </div>
+    <h2>Most scams make the same three moves</h2>
+    <dl>
+      <div><dt>Trust</dt><dd class="say">“I am calling from your network.”</dd><dd>They sound like someone you respect: your bank, a friend or a church leader.</dd></div>
+      <div><dt>Hurry</dt><dd class="say">“Do it now!”</dd><dd>They rush you, so you have no time to think or to ask anybody.</dd></div>
+      <div><dt>Ask</dt><dd class="say">“Just send me the code.”</dd><dd>They ask for what they really want: your PIN, a code, or your money.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="tips">
+<section class="scams" id="scams">
+  <div class="wrap"><h2>Four scams to know</h2><p>The messages below are examples made up for this talk.</p></div>
+  <article class="scam">
+    <img src="pic/momo.webp" width="1100" height="1250" loading="lazy" alt="A trader reading a message on his phone">
+    <div class="tell">
+      <p class="kind">Mobile money</p>
+      <h3>“I sent you money by mistake”</h3>
+      <div class="chat"><span>SMS from an unknown number, then a phone call</span><p>You have received GH¢400.00 from KOFI MENSAH. Your new balance is GH¢412.50.</p><p class="voice">“Please, it was for my mother’s hospital bill. Send it back now, I beg you.”</p></div>
+      <dl><div><dt>No money came</dt><dd>Anybody can type a message that looks like a MoMo alert. Check your own balance from your MoMo menu.</dd></div><div><dt>Do not send it back yourself</dt><dd>If the money is real, the sender can ask the network to reverse it.</dd></div><div><dt>You never need your PIN to receive money</dt><dd>Tell nobody your PIN, not even somebody from the network.</dd></div></dl>
+    </div>
+  </article>
+  <article class="scam">
+    <img src="pic/leader.webp" width="1100" height="1250" loading="lazy" alt="A woman reading a message on her phone">
+    <div class="tell">
+      <p class="kind">Church messages</p>
+      <h3>A message from a “church leader”</h3>
+      <div class="chat"><span>WhatsApp from a new number, with the leader’s photo</span><p>God bless you, my sister. This is my new number. Please send GH¢300 to this MoMo number for a sick member.</p><p>I am in a meeting, so don’t call. Let us keep it between us for now.</p></div>
+      <dl><div><dt>Anybody can copy a photo</dt><dd>A name and a picture do not prove who is writing.</dd></div><div><dt>Call the old number</dt><dd>Use the number you already have, or ask face to face.</dd></div><div><dt>Voices can be copied too</dt><dd>Computers can now imitate a voice or a face, so still call.</dd></div></dl>
+    </div>
+  </article>
+  <article class="scam">
+    <img src="pic/code.webp" width="1100" height="1250" loading="lazy" alt="A woman in a jacket looking at a message on her phone">
+    <div class="tell">
+      <p class="kind">WhatsApp takeover</p>
+      <h3>“Send me the code”</h3>
+      <div class="chat"><span>WhatsApp from a friend’s stolen account</span><p>Please, I sent a 6-digit code to your phone by mistake. Send it to me so I can add you to the group.</p></div>
+      <dl><div><dt>The code is your house key</dt><dd>Whoever has it can enter your account. Give it to nobody.</dd></div><div><dt>Then they become you</dt><dd>They write to your family and friends and ask for money.</dd></div><div><dt>Put on a second lock</dt><dd>Two-step verification adds a PIN that only you know.</dd></div></dl>
+    </div>
+  </article>
+  <article class="scam">
+    <img src="pic/password.webp" width="1100" height="1250" loading="lazy" alt="A young man typing on a laptop at night">
+    <div class="tell">
+      <p class="kind">Strong passwords</p>
+      <h3>Join three words</h3>
+      <div class="chat"><span>Hard to guess, easy to remember</span><p class=word>LadderKenkeyRainbow47</p></div>
+      <dl><div><dt>Choose words that do not belong together</dt><dd>Make up your own, and do not use this one.</dd></div><div><dt>Leave out what people know</dt><dd>Names, birthdays and phone numbers are tried first.</dd></div><div><dt>Give your email its own password</dt><dd>Your email can open all your other accounts.</dd></div></dl>
+    </div>
+  </article>
+</section>
+
+<section class="rule" id="rule">
+  <h2>Three words to remember</h2>
+  <div class="three">
+    <div><img src="pic/stop.webp" width="1000" height="1200" loading="lazy" alt="A woman holding out her hand to say stop"><p><b>Stop.</b>End the call. Put the phone down. Breathe.</p></div>
+    <div><img src="pic/call.webp" width="1000" height="1200" loading="lazy" alt="A young man making a phone call"><p><b>Check.</b>Call the person or company on a number you already have.</p></div>
+    <div><img src="pic/tell.webp" width="1000" height="1200" loading="lazy" alt="Three women talking closely together"><p><b>Tell.</b>Tell your family or a church leader, and report it.</p></div>
+  </div>
+</section>
+
+<section class="today" id="today">
+  <div>
+    <h2>Do these today</h2>
+    <ol>
+      <li><b>Lock WhatsApp twice.</b> Settings, Account, Two-step verification.</li>
+      <li><b>Check who is inside.</b> Open Linked devices and log out any device you do not know.</li>
+      <li><b>Change your MoMo PIN</b> if anybody else knows it.</li>
+      <li><b>Give your email its own password.</b> It can open all your other accounts.</li>
+      <li><b>Save 292 in your phone</b> as “Cyber Security”.</li>
+    </ol>
+    <p><a class="btn dark" id="hand" hidden href="#today">Download the one-page handout</a></p>
+  </div>
+  <img src="pic/today.webp" width="1000" height="1250" loading="lazy" alt="A woman in glasses using her phone">
+</section>
+
+<section class="help" id="help">
+  <img src="pic/comfort.webp" width="1800" height="1100" loading="lazy" alt="A comforting hand on a person’s shoulder">
   <div class="wrap">
-    <div class="two">
-      <div>
-        <h2>Do these today</h2>
-        <ul class="ticks">
-          <li>Turn on WhatsApp two-step verification: Settings, Account, Two-step verification.</li>
-          <li>Open Linked devices in WhatsApp and log out any device you do not know.</li>
-          <li>Change your MoMo PIN if anybody else knows it.</li>
-          <li>Give your email its own password. It can open all your other accounts.</li>
-          <li>Save 292 in your phone as “Cyber Security”.</li>
-        </ul>
-        <div class="hand"><div><h3>Safety handout</h3><p id="handText">The one-page handout will be here to download soon.</p></div><a class="btn" id="hand" hidden href="#tips">Download the handout</a></div>
-      </div>
-      <div>
-        <h2>If it has already happened</h2>
-        <h3>You sent money or shared your PIN</h3>
-        <ol><li>Call your network now and report the fraud.</li><li>Change your PIN.</li><li>Keep the messages, numbers and transaction ID.</li><li>Report to 292 and the police.</li></ol>
-        <h3>Your WhatsApp was taken</h3>
-        <ol><li>Open WhatsApp and register your number again with the new code sent to you.</li><li>Log out any linked device you do not know.</li><li>Call your family and friends so nobody sends money.</li></ol>
-        <p><strong>Being tricked is not a sin. Tell somebody quickly.</strong></p>
-      </div>
+    <h2>If it has already happened, you are not foolish</h2>
+    <p class="big">Being tricked is not a sin. Tell somebody quickly.</p>
+    <div class="steps">
+      <div><h3>You sent money or shared your PIN</h3><ol><li>Call your network now and report the fraud.</li><li>Change your PIN.</li><li>Keep the messages, numbers and transaction ID.</li><li>Report to 292 and the police.</li></ol></div>
+      <div><h3>Your WhatsApp was taken</h3><ol><li>Open WhatsApp and register your number again with the new code sent to you.</li><li>Log out any linked device you do not know.</li><li>Call your family and friends so nobody sends money.</li></ol></div>
     </div>
   </div>
 </section>
 
 <section class="call">
-  <div class="wrap two">
-    <div><p class="big"><a href="tel:292">292</a></p><h2>Cyber Security Authority, 24 hours</h2><p>Call or text to report a scam, or to ask whether something is one.</p></div>
+  <img src="pic/phone.webp" width="1800" height="1100" loading="lazy" alt="Hands using a phone in the dark">
+  <div class="wrap">
+    <h2>Report a scam, day or night</h2>
+    <p class="num"><a href="tel:292">292</a></p>
+    <p class="big">Cyber Security Authority. Call or text, 24 hours.</p>
     <dl>
       <div><dt>WhatsApp</dt><dd><a href="https://wa.me/233501603111">050 160 3111</a></dd></div>
       <div><dt>Email</dt><dd><a href="mailto:report@csa.gov.gh">report@csa.gov.gh</a></dd></div>
       <div><dt>MTN MoMo</dt><dd>Dial 419 from your MTN line</dd></div>
-      <div><dt>Telecel and AT</dt><dd>Call your network’s customer care</dd></div>
-      <div><dt>Your bank</dt><dd>Use the number on the back of your card</dd></div>
+      <div><dt>Telecel and AT</dt><dd>Call customer care</dd></div>
+      <div><dt>Your bank</dt><dd>Use the number on your card</dd></div>
     </dl>
   </div>
 </section>
 
 <section class="quiz" id="quiz">
   <div class="wrap">
-    <h2>Test yourself</h2>
+    <div><h2>Can you spot the scam?</h2><p class="big">Eight short questions. You see the right answer after each one.</p></div>
     <div id="card" aria-live="polite"></div>
   </div>
+</section>
+
+<section class="teach">
+  <img src="pic/teach.webp" width="1600" height="1000" loading="lazy" alt="A mother and daughter looking at a phone together">
+  <div><h2>Teach one person at home tonight</h2><p class="big">If each of us teaches one person, we protect many homes.</p><p><a class="btn share" hidden href="#hero">Share on WhatsApp</a></p></div>
 </section>
 
 <section class="gallery" id="gallery">
   <div class="wrap">
     <h2>Gallery and results</h2>
-    <p class="lead" id="gLead"></p>
-    <div id="results"></div>
-    <div id="photos"></div>
-    <div id="videos"></div>
-    <div id="feedback"></div>
+    <p class="big" id="later">Photos, videos, attendance and what people said will be here after the talk on <span data-d="date">Sunday 27 December 2026</span>.</p>
+    <div id="results"></div><div id="photos"></div><div id="videos"></div><div id="feedback"></div>
   </div>
 </section>
 
 <section class="who" id="organiser">
   <div class="wrap">
     <div id="face"></div>
-    <div><h2>About the organiser</h2><p id="bio"></p><p id="li"></p></div>
+    <div><h2 data-d="organiser">Abbam Jnr</h2><p class="big">Organiser and speaker</p><p id="bio"></p><p><a class="btn dark" id="li" hidden href="#organiser">Connect on LinkedIn</a></p></div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><p><b>Stop. Check. Tell.</b></p><p><span data-d="title"></span><br><span data-d="churchTown"></span></p><p><a href="#top">Back to top</a></p></div>
-<div class="wrap credits" id="credits"><p>The photos at the top of this page are for illustration. They do not show Effiakuma Church of Christ or its members, and nobody in them is linked to any scam or endorses this talk.</p><p>From Pexels: <a href="https://www.pexels.com/photo/joyful-celebration-in-a-vibrant-church-setting-35388499/">main church picture</a> by Mbaraga Bernard, <a href="https://www.pexels.com/photo/36752223/">woman smiling at her phone</a> by Zeal Creative Studios, <a href="https://www.pexels.com/photo/african-women-engaging-in-bible-study-together-30689318/">Bible study</a>, <a href="https://www.pexels.com/photo/4042144/">man on a call</a> by Sylvester Orji, <a href="https://www.pexels.com/photo/emotional-prayer-gathering-at-night-37826402/">worship</a> by Speak Media Uganda, <a href="https://www.pexels.com/photo/8154470/">woman reading a message</a>, <a href="https://www.pexels.com/photo/39916918/">trader with a phone</a>.</p><p>Under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped: <a href="https://www.flickr.com/photos/ginagleeson/7965933234">market in Ghana</a> by Gina Gleeson, <a href="https://www.flickr.com/photos/mendeley/8693275398">workshop at KNUST, Ghana</a> by Team Mendeley.</p></div></footer>
+<footer>
+  <p class="motto">Stop. Check. Tell.</p>
+  <p><span data-d="title">Watch and Pray: Staying Safe Online</span><br><span data-d="place">Effiakuma Church of Christ, Takoradi</span></p>
+  <p><a href="tel:292">Report a scam: 292</a><br><a href="#hero">Back to top</a></p>
+</footer>
 
-<script src="details.js?v=3"></script>
+<script src="details.js?v=4"></script>
 <script src="quiz.js"></script>
-<script src="script.js?v=3"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
