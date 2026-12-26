@@ -1,7 +1,7 @@
 /** What details.js and quiz.js provide. */
 interface Details {
   title: string; church: string; town: string; organiser: string;
-  date: string; startTime: string; endTime: string; when: string;
+  date: string; startTime: string; endTime: string; showTime: boolean; when: string;
   siteAddress: string; handout: string;
   bio: string; linkedin: string; organiserPhoto: string;
   photos: { file: string; caption: string }[];

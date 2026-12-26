@@ -23,9 +23,10 @@
     const words = {
         title: D.title, organiser: D.organiser, place, church: D.church, town: D.town,
         date: `${part({ weekday: "long" })} ${part({ day: "numeric", month: "long", year: "numeric" })}`,
-        time: clock(D.startTime), when: D.when,
+        when: D.when,
     };
     all("[data-d]").forEach(el => { el.textContent = words[el.dataset.d ?? ""] ?? ""; });
+    const atTime = D.showTime ? ` at ${clock(D.startTime)}` : "";
     const dayOf = (d) => Math.floor(d.getTime() / 864e5);
     const status = (now) => {
         if (now > end)
@@ -33,15 +34,16 @@
         if (now >= start)
             return "Happening now";
         const days = dayOf(start) - dayOf(now);
-        return days === 0 ? `Today at ${clock(D.startTime)}` : days === 1 ? `Tomorrow at ${clock(D.startTime)}` : `In ${days} days`;
+        return days === 0 ? `Today${atTime}` : days === 1 ? `Tomorrow${atTime}` : `In ${days} days`;
     };
     get("status").textContent = status(new Date());
     const stamp = (d) => d.toISOString().replace(/[-:]|\.\d+/g, "");
     const cal = get("cal");
-    cal.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: D.title, dates: `${stamp(start)}/${stamp(end)}`, location: place });
+    const allDay = [start, new Date(start.getTime() + 864e5)].map(d => stamp(d).slice(0, 8)).join("/");
+    cal.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: D.title, dates: D.showTime ? `${stamp(start)}/${stamp(end)}` : allDay, details: D.when, location: place });
     cal.hidden = new Date() > end;
     if (isWeb(D.siteAddress)) {
-        const text = `${D.title}\n${words.date}, ${words.time}\n${place}\n${D.siteAddress}`;
+        const text = `${D.title}\n${words.date}, ${D.when.toLowerCase()}\n${place}\n${D.siteAddress}`;
         all(".share").forEach(a => { a.hidden = false; a.href = "https://wa.me/?text=" + encodeURIComponent(text); });
     }
     if (D.handout) {

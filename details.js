@@ -11,6 +11,7 @@ const DETAILS = {
   date: "2026-12-27",
   startTime: "10:30",
   endTime: "11:30",
+  showTime: false,     // true shows the clock time on the page
   when: "Right after the morning service",
 
   // The website's own address, once it is online. The WhatsApp share button appears when this is filled.
