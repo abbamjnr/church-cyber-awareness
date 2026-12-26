@@ -84,6 +84,23 @@ cite{display:block;font:600 16px/1.5 var(--sans);color:var(--soft);margin-top:10
 .help .source,.call .source{margin-top:32px;max-width:72ch}
 .source a,cite a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
+/* CIA */
+.cia{background:var(--gold);color:var(--navy);padding-block:var(--gap)}
+.cia h2{max-width:18ch}.cia h2+.big{margin-top:20px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,5vw,72px)}
+.trio>div{padding:0 clamp(18px,3vw,56px);border-left:1.5px solid #0b1a3859}.trio>div:first-child{padding-left:0;border:0}
+.letter{font:700 clamp(130px,19vw,330px)/.86 var(--serif);letter-spacing:-.04em;margin-bottom:24px}
+.trio h3{font-size:clamp(26px,2.7vw,44px)}.trio .big{font-weight:700;margin:8px 0 14px}
+.ask{font:700 19px/1.4 var(--serif);margin-top:18px}
+.motto3{font:700 clamp(34px,5vw,80px)/1.1 var(--serif);letter-spacing:-.02em;margin-top:clamp(40px,5vw,76px)}
+.cia .source{color:var(--navy);margin-top:18px;max-width:80ch}
+.breaks{list-style:none;margin:10px 0 0;padding:0}.breaks b{color:#8a6207}.scam:nth-of-type(even) .breaks b{color:var(--gold)}
+.tell .breaks+h3{margin-top:18px}
+.rule h2:has(+.lead){margin-bottom:16px}.rule .lead{color:#fff;max-width:1760px;margin:0 auto clamp(32px,4vw,56px);padding:0 var(--side)}
+.three p i{display:block;font-style:normal;font-weight:700;margin-bottom:6px}
+.today li em{display:block;font-style:normal;font-weight:700;font-size:16px;color:#8a6207}
+@media(max-width:760px){.trio{grid-template-columns:minmax(0,1fr);gap:36px}.trio>div,.trio>div:first-child{padding:30px 0 0;border:0;border-top:1.5px solid #0b1a3859}.letter{font-size:150px;margin-bottom:14px}}
+
 /* Three moves */
 .moves{padding-block:var(--gap)}
 .moves h2{max-width:17ch;margin-bottom:clamp(32px,4vw,64px)}
@@ -227,3 +244,5 @@ footer a{color:#fff;display:inline-block;padding:7px 0}
   @keyframes grow{from{transform:scaleX(.05)}}
 }}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+
+@media(max-width:760px){.three>div::after{background:linear-gradient(0deg,#0b1a38 22%,#0b1a38b8 48%,#0b1a3800 78%)}}
