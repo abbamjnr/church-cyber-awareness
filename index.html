@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watch and Pray</title>
-<meta name="claude:search" content="A one-page website for a church cybersecurity awareness talk in Takoradi. Visitors read the event details, learn to spot mobile money, fake church leader and WhatsApp scams, take a scored quiz and find numbers to report fraud. Deep blue, white and gold, with drawings of ten church members and of a hooded scammer calling people on their phones. Also: event website, campaign page.">
+<meta name="claude:search" content="A one-page website for a church cybersecurity awareness talk in Takoradi. Visitors read the event details, learn to spot mobile money, fake church leader and WhatsApp scams, take a scored quiz and find numbers to report fraud. Deep blue, white and gold, with photos of real people worshipping and using phones, drawings of ten church members and of a hooded scammer calling people on their phones. Also: event website, campaign page.">
 <meta name="description" content="A cybersecurity awareness talk at Effiakuma Church of Christ, Takoradi. Learn to spot scams, test yourself and know who to call.">
 <meta property="og:title" content="Watch and Pray: Staying Safe Online">
 <meta property="og:description" content="A free cybersecurity awareness talk at Effiakuma Church of Christ, Takoradi.">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310244A'/%3E%3Cpath d='M16 5c4 6 7 9 7 14a7 7 0 0 1-14 0c0-5 4-8 7-14z' fill='%23E9B949'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:wght@400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -28,15 +28,7 @@
 <main id="top">
 
 <section class="hero">
-  <svg class="land" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5592"/><stop offset="1" stop-color="#213F75"/></linearGradient>
-      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3A6E"/><stop offset="1" stop-color="#132A55"/></linearGradient>
-    </defs>
-    <path d="M0 210C180 120 300 150 470 190S800 90 1010 150s300 20 430-20V420H0z" fill="url(#h1)"/>
-    <path d="M0 290c200-60 360-40 560-10s420-70 880-30V420H0z" fill="url(#h2)"/>
-    <path d="M0 350c260-50 520 10 760-10s460-30 680 0v80H0z" fill="#0B1A38"/>
-  </svg>
+  <div class="main-photo"><img id="mainPhoto" src="img/top/main.webp" width="1500" height="1000" alt="" fetchpriority="high"></div>
   <div class="wrap">
     <div class="intro">
       <p class="church" data-d="churchTown">Effiakuma Church of Christ, Takoradi</p>
@@ -49,7 +41,8 @@
       </dl>
       <p class="acts"><a class="btn" id="cal" href="#top">Add to calendar</a><a class="btn line" href="#quiz">Take the quiz</a><a class="btn line" id="share" hidden href="#top">Share on WhatsApp</a></p>
     </div>
-    <img class="call-art" src="img/call.svg" width="760" height="640" alt="A scammer in a hood calls a worried woman and begs her to send back money that never arrived">
+    <ul class="snips" id="snips"></ul>
+    <p class="snip-note"><button id="pause" type="button">Pause the pictures</button><a href="#credits">Stock photos, not church members</a></p>
   </div>
 </section>
 
@@ -74,8 +67,12 @@
 
 <section class="learn" id="learn">
   <div class="wrap">
+    <div class="learn-top"><div>
     <h2>What you will learn</h2>
     <p class="lead">Most scams make the same three moves: they win your trust, they hurry you, then they ask for a PIN, a code or money. The messages below are examples made up for this talk.</p>
+    </div>
+    <img class="call-art" src="img/call.svg" width="760" height="640" loading="lazy" alt="A scammer in a hood calls a worried woman and begs her to send back money that never arrived">
+    </div>
     <div id="topics"></div>
   </div>
 </section>
@@ -156,10 +153,11 @@
 </section>
 </main>
 
-<footer><div class="wrap"><p><b>Stop. Check. Tell.</b></p><p><span data-d="title"></span><br><span data-d="churchTown"></span></p><p><a href="#top">Back to top</a></p></div></footer>
+<footer><div class="wrap"><p><b>Stop. Check. Tell.</b></p><p><span data-d="title"></span><br><span data-d="churchTown"></span></p><p><a href="#top">Back to top</a></p></div>
+<div class="wrap credits" id="credits"><p>The photos at the top of this page are for illustration. They do not show Effiakuma Church of Christ or its members, and nobody in them is linked to any scam or endorses this talk.</p><p>From Pexels: <a href="https://www.pexels.com/photo/joyful-celebration-in-a-vibrant-church-setting-35388499/">main church picture</a> by Mbaraga Bernard, <a href="https://www.pexels.com/photo/36752223/">woman smiling at her phone</a> by Zeal Creative Studios, <a href="https://www.pexels.com/photo/african-women-engaging-in-bible-study-together-30689318/">Bible study</a>, <a href="https://www.pexels.com/photo/4042144/">man on a call</a> by Sylvester Orji, <a href="https://www.pexels.com/photo/emotional-prayer-gathering-at-night-37826402/">worship</a> by Speak Media Uganda, <a href="https://www.pexels.com/photo/8154470/">woman reading a message</a>, <a href="https://www.pexels.com/photo/39916918/">trader with a phone</a>.</p><p>Under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped: <a href="https://www.flickr.com/photos/ginagleeson/7965933234">market in Ghana</a> by Gina Gleeson, <a href="https://www.flickr.com/photos/mendeley/8693275398">workshop at KNUST, Ghana</a> by Team Mendeley.</p></div></footer>
 
-<script src="details.js"></script>
+<script src="details.js?v=3"></script>
 <script src="quiz.js"></script>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

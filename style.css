@@ -21,10 +21,23 @@ header a{color:#fff;text-decoration:none;padding:16px 0;white-space:nowrap}
 .brand{font:700 19px/1.2 var(--serif)}
 nav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;font-weight:600;font-size:16px}nav a:hover{color:var(--gold)}
 
-.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#0b1a38,#1c3f7c 75%);padding-block:clamp(28px,3vw,40px) 0}.intro{padding-bottom:clamp(28px,5vw,72px)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center}
-.land{position:absolute;left:0;bottom:0;width:100%;height:min(60%,420px)}
-.call-art{display:block;width:100%;height:auto;align-self:end}
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--deep);padding-block:clamp(40px,6vw,88px) 28px}
+.hero .wrap{position:relative}
+.main-photo{position:absolute;inset:0 0 auto auto;width:64%;height:calc(100% - 120px);overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 46%),linear-gradient(#000 70%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 46%),linear-gradient(#000 70%,#0000);mask-composite:intersect}
+.main-photo img{width:100%;height:100%;object-fit:cover;display:block;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.07)}}
+.intro{max-width:600px;text-shadow:0 1px 14px #0b1a38}.intro .btn{text-shadow:none}
+.snips{list-style:none;margin:clamp(36px,4vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.snips li{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:10px;border:3px solid #fff;background:var(--navy)}
+.snips img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.snips img+img{animation:swap 16s ease-in-out infinite}
+.snips li:nth-child(2) img+img{animation-delay:-14s}.snips li:nth-child(3) img+img{animation-delay:-12s}.snips li:nth-child(4) img+img{animation-delay:-10s}
+@keyframes swap{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.hero.still img{animation-play-state:paused!important}
+.snip-note{display:flex;justify-content:space-between;gap:16px;max-width:none;margin:10px 0 0;font-size:15px}
+.snip-note a,.snip-note button{color:var(--mist);background:none;border:0;padding:10px 0;font:inherit;text-decoration:underline;cursor:pointer}
+.learn-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}.call-art{display:block;width:100%;height:auto}
+.credits{margin-top:28px;font-size:14px}.credits p{flex-basis:100%;max-width:none}footer .credits a{padding:0;display:inline;color:var(--mist)}
 .church{font-weight:700;color:var(--gold);font-size:18px;margin-bottom:18px}
 h1{font-size:clamp(42px,6.4vw,84px)}
 .sub{font:400 clamp(23px,3vw,36px)/1.25 var(--serif);margin:12px 0 28px}
@@ -83,12 +96,18 @@ footer{background:var(--deep);color:var(--mist);padding:36px 0}footer .wrap{disp
 
 @media(max-width:760px){
   .brand{display:none}header{padding:0 18px}nav{gap:14px}nav a{font-size:15px}
-  .two,.topic,.three{grid-template-columns:minmax(0,1fr)}.three{gap:22px}
+  .two,.topic,.three,.learn-top{grid-template-columns:minmax(0,1fr)}.three{gap:22px}
   .topic:nth-child(even)>img{order:0}
   #photos{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.intro{padding-bottom:8px}.land{height:330px}
+  .hero{padding-top:0}.main-photo{position:relative;width:100%;height:auto;aspect-ratio:4/3;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}
+  .intro{margin-top:-34px}.snips{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .crowd{padding-inline:8px}.who .wrap{flex-direction:column;align-items:flex-start}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  .topic,.three>div,.crowd{animation:rise linear both;animation-timeline:view();animation-range:entry 0 entry 45%}
+  @keyframes rise{from{opacity:.2;transform:translateY(36px)}}
+}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero img{animation:none!important}.snips img+img{opacity:0}#pause{display:none}}
+@media(min-width:601px) and (max-width:1000px){.hero dl{max-width:400px}}

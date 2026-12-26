@@ -25,6 +25,17 @@ if (web(D.siteAddress)) {
 }
 if (D.handout) { $("hand").hidden = false; $("hand").href = D.handout; $("handText").textContent = "One page to print or send to somebody at home."; }
 
+// Pictures at the top: two share each frame and take turns
+$("mainPhoto").src = D.mainPhoto.file;
+$("mainPhoto").alt = D.mainPhoto.shows;
+const frames = [];
+D.smallPhotos.forEach((p, i) => (frames[i >> 1] ??= []).push(`<img src="${esc(p.file)}" alt="${esc(p.shows)}">`));
+$("snips").innerHTML = frames.map(f => `<li>${f.join("")}</li>`).join("");
+$("pause").addEventListener("click", e => {
+  const still = document.querySelector(".hero").classList.toggle("still");
+  e.target.textContent = still ? "Play the pictures" : "Pause the pictures";
+});
+
 // What you will learn
 const TOPICS = [
   { h: "Mobile money scams", img: "momo", alt: "A scammer calls while a worried man checks his mobile money", who: "SMS, then a phone call", msgs: ["You have received GH¢400.00 from KOFI MENSAH. Your new balance is GH¢412.50.", "“Please, it was for my mother’s hospital bill. Send it back now, I beg you.”"],
