@@ -80,6 +80,9 @@ cite{display:block;font:600 16px/1.5 var(--sans);color:var(--soft);margin-top:10
 .bars div+div i{background:#fff}
 .bars p{margin-top:8px}.bars b{margin-right:10px}
 .source{font-size:15px;color:var(--mist);margin-top:8px}
+.tell .source{color:inherit;opacity:.85;margin-top:20px}
+.help .source,.call .source{margin-top:32px;max-width:72ch}
+.source a,cite a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
 /* Three moves */
 .moves{padding-block:var(--gap)}
