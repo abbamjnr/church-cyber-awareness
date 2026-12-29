@@ -5,7 +5,7 @@ interface Details {
   siteAddress: string; handout: string;
   bio: string; linkedin: string; organiserPhoto: string;
   photos: { file: string; caption: string }[];
-  videos: { title: string; link: string }[];
+  videos: { title: string; link: string; poster?: string }[];
   results: { number: string; label: string }[];
   feedback: { words: string; who: string }[];
 }

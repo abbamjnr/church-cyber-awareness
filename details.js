@@ -27,13 +27,22 @@ const DETAILS = {
 
   // AFTER THE EVENT. Fill these with real photos, numbers and words only.
   photos: [
-    // { file: "photos/talk-1.jpg", caption: "The talk after the morning service" },
+    { file: "photos/talk-speaking.webp", caption: "Abbam Jnr giving the talk" },
+    { file: "photos/talk-hands.webp", caption: "A hand goes up during the talk" },
+    { file: "photos/talk-slide.webp", caption: "What do we protect? Confidentiality, integrity and availability" },
+    { file: "photos/talk-blue-shirt.webp", caption: "He asked: if a caller says they sent you money and you check your account, can they take your money?" },
+    { file: "photos/talk-smock.webp", caption: "He advised everybody to be careful with WhatsApp verification codes" },
+    { file: "photos/talk-white-dress.webp", caption: "She asked: can somebody take your money when your phone is off?" },
+    { file: "photos/talk-green-shirt.webp", caption: "Sharing his thoughts with the church" },
+    { file: "photos/talk-stop-check-tell.webp", caption: "The rule to remember: Stop. Check. Tell." },
+    { file: "photos/talk-save-292.webp", caption: "Save this number: 292, the Cyber Security Authority" },
   ],
   videos: [
-    // { title: "Behind the scenes", link: "https://..." },
+    // A video file in the photos folder plays on the page. A full https link becomes a button.
+    { title: "The talk in 30 seconds", link: "photos/trailer.mp4", poster: "photos/trailer-poster.jpg" },
   ],
   results: [
-    // { number: "0", label: "people attended" },
+    { number: "300+", label: "people attended" },
   ],
   feedback: [
     // { words: "What the person said", who: "Church member" },

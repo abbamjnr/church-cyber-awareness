@@ -41,6 +41,7 @@
   const allDay = [start, new Date(start.getTime() + 864e5)].map(d => stamp(d).slice(0, 8)).join("/");
   cal.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: D.title, dates: D.showTime ? `${stamp(start)}/${stamp(end)}` : allDay, details: D.when, location: place });
   cal.hidden = new Date() > end;
+  get("see").hidden = !cal.hidden;
   if (isWeb(D.siteAddress)) {
     const text = `${D.title}\n${words.date}, ${D.when.toLowerCase()}\n${place}\n${D.siteAddress}`;
     all<HTMLAnchorElement>(".share").forEach(a => { a.hidden = false; a.href = "https://wa.me/?text=" + encodeURIComponent(text); });
@@ -121,12 +122,14 @@
   ask();
 
   // Gallery and results, filled after the talk
-  const videos = D.videos.filter(v => isWeb(v.link));
+  const videos = D.videos.filter(v => isWeb(v.link) || v.link.endsWith(".mp4"));
   const any = D.photos.length + videos.length + D.results.length + D.feedback.length > 0;
   get("later").hidden = any;
   get("results").innerHTML = D.results.map(r => `<div><b>${esc(r.number)}</b>${esc(r.label)}</div>`).join("");
   get("photos").innerHTML = D.photos.map(p => `<figure><img src="${esc(p.file)}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`).join("");
-  get("videos").innerHTML = videos.map(v => `<a class="btn line" href="${esc(v.link)}">Watch: ${esc(v.title)}</a>`).join("");
+  get("videos").innerHTML = videos.map(v => isWeb(v.link)
+    ? `<a class="btn line" href="${esc(v.link)}">Watch: ${esc(v.title)}</a>`
+    : `<figure><video controls playsinline preload="none" poster="${esc(v.poster ?? "")}" aria-label="${esc(v.title)}"><source src="${esc(v.link)}" type="video/mp4"></video><figcaption>${esc(v.title)}</figcaption></figure>`).join("");
   get("feedback").innerHTML = D.feedback.map(f => `<blockquote>“${esc(f.words)}”<cite>${esc(f.who)}</cite></blockquote>`).join("");
 
   // Organiser
